@@ -92,7 +92,7 @@ def create_app() -> FastAPI:
         return FileResponse(
             path=str(apk_path),
             media_type="application/vnd.android.package-archive",
-            filename="aers-emergency-v1.1.2.apk",
+            filename="aers-emergency-v1.1.3.apk",
             headers={
                 "Cache-Control": "no-store, no-cache, must-revalidate",
                 "Pragma": "no-cache",
