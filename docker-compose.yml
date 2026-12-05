@@ -1,0 +1,54 @@
+services:
+  postgres:
+    image: postgis/postgis:16-3.4-alpine
+    container_name: ers_postgis
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: ${POSTGRES_USER:-ers_user}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-ers_change_me_pg_password}
+      POSTGRES_DB: ${POSTGRES_DB:-ers_db}
+    ports:
+      - "5432:5432"
+    volumes:
+      - postgis_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER:-ers_user} -d ${POSTGRES_DB:-ers_db}"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  backend:
+    build:
+      context: ./backend
+      dockerfile: Dockerfile
+    container_name: ers_backend
+    restart: unless-stopped
+    depends_on:
+      postgres:
+        condition: service_healthy
+    env_file:
+      - .env.example
+    environment:
+      DATABASE_URL: postgresql+psycopg://${POSTGRES_USER:-ers_user}:${POSTGRES_PASSWORD:-ers_change_me_pg_password}@postgres:5432/${POSTGRES_DB:-ers_db}
+      DEMO_MODE: ${DEMO_MODE:-true}
+    ports:
+      - "8000:8000"
+    command: >
+      sh -c "alembic upgrade head &&
+             python -m app.ml.train &&
+             python -m scripts.seed_demo &&
+             uvicorn app.main:app --host 0.0.0.0 --port 8000"
+
+  admin_dashboard:
+    build:
+      context: ./admin_dashboard
+      dockerfile: Dockerfile
+    container_name: ers_admin_dashboard
+    restart: unless-stopped
+    depends_on:
+      - backend
+    ports:
+      - "5173:80"
+
+volumes:
+  postgis_data:

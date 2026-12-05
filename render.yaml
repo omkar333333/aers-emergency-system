@@ -1,0 +1,17 @@
+services:
+  - type: web
+    name: aers-backend
+    runtime: docker
+    dockerfilePath: ./backend/Dockerfile
+    dockerContext: ./backend
+    plan: free
+    healthCheckPath: /health
+    envVars:
+      - key: APP_ENV
+        value: production
+      - key: DEMO_MODE
+        value: "true"
+      - key: FORCE_HTTPS
+        value: "true"
+      - key: JWT_SECRET_KEY
+        generateValue: true

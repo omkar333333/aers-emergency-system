@@ -1,0 +1,22 @@
+{
+  "dataset_label": "SYNTHETIC_ACADEMIC_DATASET_V1",
+  "synthetic_disclosure": "This dataset is 100% synthetically generated for academic research and software verification. It does not contain real emergency calls or PII.",
+  "generated_at": "2026-12-04T09:24:53.557644+00:00",
+  "seed": 42,
+  "total_samples": 1800,
+  "category_distribution": {
+    "medical": 444,
+    "accident": 381,
+    "personal_safety": 345,
+    "fire": 233,
+    "natural_disaster": 218,
+    "other": 179
+  },
+  "severity_distribution": {
+    "medium": 573,
+    "high": 524,
+    "critical": 407,
+    "low": 296
+  },
+  "coordinate_region": "Delhi-NCR Academic Simulation Grid (28.40-28.78N, 76.95-77.45E)"
+}
