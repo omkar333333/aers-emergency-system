@@ -36,6 +36,8 @@ mobile_flutter/android/app/release/
 
 # Databases & logs
 *.db
+*.db-shm
+*.db-wal
 *.sqlite3
 *.log
 
