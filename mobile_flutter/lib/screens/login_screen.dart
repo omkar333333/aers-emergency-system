@@ -48,7 +48,7 @@ class _LoginScreenState extends State<LoginScreen> {
     try {
       final res = await http
           .get(Uri.parse('${AppConfig.serverOrigin}/health'))
-          .timeout(const Duration(seconds: 10));
+          .timeout(const Duration(seconds: 30));
       if (res.statusCode == 200) {
         final data = jsonDecode(res.body) as Map<String, dynamic>;
         return 'Connected (${data['status'] ?? 'ok'}) to ${AppConfig.serverOrigin}';

@@ -84,19 +84,23 @@ class ApiClient {
       final uri = _uri(path);
       final encoded = body != null ? jsonEncode(body) : null;
 
+      final timeout = path.startsWith('/auth/')
+          ? const Duration(seconds: 35)
+          : const Duration(seconds: 18);
+
       http.Response res;
       switch (method.toUpperCase()) {
         case 'GET':
-          res = await _http.get(uri, headers: headers).timeout(const Duration(seconds: 12));
+          res = await _http.get(uri, headers: headers).timeout(timeout);
           break;
         case 'POST':
-          res = await _http.post(uri, headers: headers, body: encoded).timeout(const Duration(seconds: 12));
+          res = await _http.post(uri, headers: headers, body: encoded).timeout(timeout);
           break;
         case 'PATCH':
-          res = await _http.patch(uri, headers: headers, body: encoded).timeout(const Duration(seconds: 12));
+          res = await _http.patch(uri, headers: headers, body: encoded).timeout(timeout);
           break;
         case 'DELETE':
-          res = await _http.delete(uri, headers: headers).timeout(const Duration(seconds: 12));
+          res = await _http.delete(uri, headers: headers).timeout(timeout);
           break;
         default:
           throw UnsupportedError('HTTP method $method not supported');
